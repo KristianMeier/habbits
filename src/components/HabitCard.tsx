@@ -30,16 +30,19 @@ export function HabitCard({ habit, today, onToggle, onRename, onDelete }: Props)
 
   const done = habit.doneOn.includes(today)
   const current = currentStreak(habit.doneOn, today)
+  const best = bestStreak(habit.doneOn)
   return (
     <li className={done ? 'card done' : 'card'}>
       <label>
         <input type="checkbox" checked={done} onChange={onToggle} />
         <span className="name">{habit.name}</span>
       </label>
-      <p className="streak">
-        {current > 0 && <span>{`Current streak: ${days(current)}`}</span>}
-        <span>{`Best streak: ${days(bestStreak(habit.doneOn))}`}</span>
-      </p>
+      {best > 0 && (
+        <p className="streak">
+          {current > 0 && <span>{`Current streak: ${days(current)}`}</span>}
+          <span>{`Best streak: ${days(best)}`}</span>
+        </p>
+      )}
       <div className="actions">
         <button
           type="button"

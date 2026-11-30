@@ -21,6 +21,12 @@ it('hides the current streak at 0 but keeps the best', () => {
   expect(screen.getByText('Best streak: 1 day')).toBeInTheDocument()
 })
 
+it('renders no streak paragraph on a new habit', () => {
+  renderCard([])
+  expect(screen.queryByText(/streak/i)).not.toBeInTheDocument()
+  expect(screen.queryByRole('paragraph')).not.toBeInTheDocument()
+})
+
 it('does not add the streak to the checkbox name', () => {
   renderCard(['2026-03-10'])
   expect(screen.getByRole('checkbox', { name: 'Read' })).toBeInTheDocument()
