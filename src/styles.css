@@ -24,3 +24,4 @@ ul { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
 .card input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
 .name { overflow-wrap: anywhere; }
 .done .name { text-decoration: line-through; color: var(--muted); }
+.streak { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: 0.3rem 0 0; color: var(--muted); font-size: 0.875rem; }
