@@ -14,7 +14,7 @@ function focusInPlace(button: HTMLButtonElement | null) {
 /** Always rendered, so screen readers announce the message when it appears. */
 export function UndoDelete({ habit, onUndo }: Props) {
   return (
-    <div role="status">
+    <div role="status" className="undo-bar">
       {habit && (
         <p className="undo" key={habit.id}>
           <span>Deleted {habit.name}.</span>

@@ -30,4 +30,10 @@ ul { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
 .actions button { padding: 0.3rem 0.7rem; background: transparent; color: var(--accent); border: 1px solid currentColor; }
 .card form { flex-wrap: wrap; }
 .card form p { width: 100%; margin: 0; }
-.undo { justify-content: space-between; overflow-wrap: anywhere; }
+/* Sticky at the end of main: stays in view, but takes its own space below the last card. */
+.undo-bar { position: sticky; bottom: 0; z-index: 1; }
+.undo { justify-content: space-between; margin: 0; padding: 0.6rem 0.9rem; background: var(--surface); border: 1px solid var(--muted); border-radius: 0.8rem; }
+.undo span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.undo button { flex-shrink: 0; }
+/* Tabbing to a card must not leave it under the bar. */
+html:has(.undo) { scroll-padding-bottom: 6rem; }

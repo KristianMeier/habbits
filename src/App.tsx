@@ -52,7 +52,6 @@ export function App() {
         <button type="submit">Add</button>
       </form>
       {habits.length === 0 && <p className="empty">Add your first habit to get started.</p>}
-      <UndoDelete habit={lastDeleted?.habit} onUndo={undo} />
       <ul ref={list} tabIndex={-1} aria-label="Habits">
         {habits.map((habit, index) => (
           <HabitCard
@@ -65,6 +64,7 @@ export function App() {
           />
         ))}
       </ul>
+      <UndoDelete habit={lastDeleted?.habit} onUndo={undo} />
     </main>
   )
 }
