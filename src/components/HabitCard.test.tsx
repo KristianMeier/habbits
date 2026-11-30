@@ -2,9 +2,11 @@ import { render, screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { HabitCard } from './HabitCard'
 
+const noop = () => {}
+
 function renderCard(doneOn: string[]) {
   const habit = { id: '1', name: 'Read', doneOn }
-  render(<HabitCard habit={habit} today="2026-03-10" onToggle={() => {}} />)
+  render(<HabitCard habit={habit} today="2026-03-10" onToggle={noop} onRename={noop} onDelete={noop} />)
 }
 
 it('shows the current and best streak', () => {
