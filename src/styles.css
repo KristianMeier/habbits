@@ -19,6 +19,12 @@ button { border: 0; background: var(--accent); color: var(--on-accent); cursor: 
 ul { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
 .card { background: var(--surface); border-radius: 0.8rem; padding: 0.9rem; }
 .card label { display: flex; gap: 0.7rem; align-items: center; cursor: pointer; }
-.card input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+.card label input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
 .name { overflow-wrap: anywhere; }
 .done .name { text-decoration: line-through; color: var(--muted); }
+.actions, .undo { display: flex; gap: 0.5rem; align-items: center; }
+.actions { margin-top: 0.6rem; }
+.actions button { padding: 0.3rem 0.7rem; background: transparent; color: var(--accent); border: 1px solid currentColor; }
+.card form { flex-wrap: wrap; }
+.card form p { width: 100%; margin: 0; }
+.undo { justify-content: space-between; overflow-wrap: anywhere; }

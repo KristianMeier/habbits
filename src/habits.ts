@@ -20,3 +20,18 @@ export function toggleDone(habits: Habit[], id: string, day: string): Habit[] {
     return { ...habit, doneOn }
   })
 }
+
+export function renameHabit(habits: Habit[], id: string, name: string): Habit[] {
+  const trimmed = name.trim()
+  if (!trimmed) return habits
+  return habits.map((habit) => (habit.id === id ? { ...habit, name: trimmed } : habit))
+}
+
+export function deleteHabit(habits: Habit[], id: string): Habit[] {
+  return habits.filter((habit) => habit.id !== id)
+}
+
+/** Puts a deleted habit back at `index`, the position it had before it was deleted. */
+export function restoreHabit(habits: Habit[], habit: Habit, index: number): Habit[] {
+  return [...habits.slice(0, index), habit, ...habits.slice(index)]
+}
