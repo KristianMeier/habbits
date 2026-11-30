@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { beforeEach, expect, it } from 'vitest'
+import { beforeEach, expect, it, vi } from 'vitest'
 import { App } from './App'
 import { dayKey } from './date'
 import { loadHabits, saveHabits } from './storage'
@@ -54,6 +54,19 @@ it('restores a deleted habit at its old position, even after adding another', ()
   expect(loadHabits().slice(0, 3)).toEqual(start)
   expect(loadHabits()[3].name).toBe('Cook')
   expect(screen.queryByText(/^Deleted/)).not.toBeInTheDocument()
+})
+
+it('moves focus for delete and undo without scrolling the page', () => {
+  const focus = vi.spyOn(HTMLElement.prototype, 'focus')
+  try {
+    click('Delete Draw')
+    expect(button('Undo delete Draw')).toHaveFocus()
+    click('Undo delete Draw')
+    expect(screen.getByRole('list')).toHaveFocus()
+    expect(focus.mock.calls).toEqual([[{ preventScroll: true }], [{ preventScroll: true }]])
+  } finally {
+    focus.mockRestore()
+  }
 })
 
 it('can undo several deletes, newest first', () => {

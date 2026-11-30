@@ -32,7 +32,7 @@ export function App() {
     if (!lastDeleted) return
     setHabits(restoreHabit(habits, lastDeleted.habit, lastDeleted.index))
     setDeleted(deleted.slice(0, -1))
-    list.current?.focus()
+    list.current?.focus({ preventScroll: true })
   }
 
   return (
