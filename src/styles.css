@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f3f6ee, #141b16);
+  --surface: light-dark(#ffffff, #1f2922);
+  --text: light-dark(#1c2a20, #e8f0e6);
+  --muted: light-dark(#56665a, #9db0a1);
+  --accent: light-dark(#2c7a45, #6fce8b);
+  --on-accent: light-dark(#ffffff, #10200f);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; }
+main { max-width: 34rem; margin: 0 auto; padding: 2rem 1rem; }
+h1 { margin: 0; line-height: 1.1; }
+header p, .empty { color: var(--muted); }
+form { display: flex; gap: 0.5rem; }
+form input, button { font: inherit; padding: 0.6rem 0.9rem; border-radius: 0.6rem; }
+form input { flex: 1; min-width: 0; border: 1px solid var(--muted); background: var(--surface); color: inherit; }
+button { border: 0; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+ul { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+.card { background: var(--surface); border-radius: 0.8rem; padding: 0.9rem; }
+.card label { display: flex; gap: 0.7rem; align-items: center; cursor: pointer; }
+.card input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+.name { overflow-wrap: anywhere; }
+.done .name { text-decoration: line-through; color: var(--muted); }
