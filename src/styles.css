@@ -12,6 +12,8 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.5 syst
 main { max-width: 34rem; margin: 0 auto; padding: 2rem 1rem; }
 h1 { margin: 0; line-height: 1.1; }
 header p, .empty { color: var(--muted); }
+.level { display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 1rem; }
+.level progress { width: 100%; accent-color: var(--accent); }
 form { display: flex; gap: 0.5rem; }
 form input, button { font: inherit; padding: 0.6rem 0.9rem; border-radius: 0.6rem; }
 form input { flex: 1; min-width: 0; border: 1px solid var(--muted); background: var(--surface); color: inherit; }
@@ -22,6 +24,7 @@ ul { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
 .card label input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
 .name { overflow-wrap: anywhere; }
 .done .name { text-decoration: line-through; color: var(--muted); }
+.streak { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: 0.3rem 0 0; color: var(--muted); font-size: 0.875rem; }
 .actions, .undo { display: flex; gap: 0.5rem; align-items: center; }
 .actions { margin-top: 0.6rem; }
 .actions button { padding: 0.3rem 0.7rem; background: transparent; color: var(--accent); border: 1px solid currentColor; }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { HabitCard } from './components/HabitCard'
+import { LevelBar } from './components/LevelBar'
 import { UndoDelete } from './components/UndoDelete'
 import { dayKey } from './date'
 import { addHabit, deleteHabit, renameHabit, restoreHabit, toggleDone, type Habit } from './habits'
@@ -39,6 +40,7 @@ export function App() {
       <header>
         <h1>Habbits</h1>
         <p>Small habits. Big streaks.</p>
+        <LevelBar habits={habits} />
       </header>
       <form onSubmit={submit}>
         <input

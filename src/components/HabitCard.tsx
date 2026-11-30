@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Habit } from '../habits'
+import { bestStreak, currentStreak } from '../streak'
 import { RenameForm } from './RenameForm'
 
 interface Props {
@@ -9,6 +10,8 @@ interface Props {
   onRename: (name: string) => void
   onDelete: () => void
 }
+
+const days = (count: number) => `${count} ${count === 1 ? 'day' : 'days'}`
 
 export function HabitCard({ habit, today, onToggle, onRename, onDelete }: Props) {
   const [mode, setMode] = useState<'initial' | 'renaming' | 'closed'>('initial')
@@ -26,12 +29,17 @@ export function HabitCard({ habit, today, onToggle, onRename, onDelete }: Props)
   }
 
   const done = habit.doneOn.includes(today)
+  const current = currentStreak(habit.doneOn, today)
   return (
     <li className={done ? 'card done' : 'card'}>
       <label>
         <input type="checkbox" checked={done} onChange={onToggle} />
         <span className="name">{habit.name}</span>
       </label>
+      <p className="streak">
+        {current > 0 && <span>{`Current streak: ${days(current)}`}</span>}
+        <span>{`Best streak: ${days(bestStreak(habit.doneOn))}`}</span>
+      </p>
       <div className="actions">
         <button
           type="button"
